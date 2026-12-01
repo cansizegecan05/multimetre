@@ -125,8 +125,8 @@
                             <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-navy-950 text-slate-400 border border-navy-800">Giriş</span>
                         </a>
                         <a href="#temel-buyuklukler" class="flex items-center justify-between px-3 py-2.5 rounded-xl text-slate-300 hover:bg-navy-800 hover:text-white transition border border-transparent hover:border-navy-700">
-                            <span>1. Temel Büyüklükler</span>
-                            <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-navy-950 text-slate-400 border border-navy-800">V/I/R/W</span>
+                            <span>1. Temel Büyüklükler & EMK</span>
+                            <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-navy-950 text-slate-400 border border-navy-800">V/I/R/EMK</span>
                         </a>
                         <a href="#dc-temeller" class="flex items-center justify-between px-3 py-2.5 rounded-xl text-slate-300 hover:bg-navy-800 hover:text-white transition border border-transparent hover:border-navy-700">
                             <span>2. Doğru Akım (DC) & Devreler</span>
@@ -143,6 +143,18 @@
                         <a href="#guvenlik-durumlar" class="flex items-center justify-between px-3 py-2.5 rounded-xl text-slate-300 hover:bg-navy-800 hover:text-white transition border border-transparent hover:border-navy-700">
                             <span>5. Devre Durumları & Güvenlik</span>
                             <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-navy-950 text-slate-400 border border-navy-800">Koruma</span>
+                        </a>
+                        <a href="#devre-elemanlari" class="flex items-center justify-between px-3 py-2.5 rounded-xl text-slate-300 hover:bg-navy-800 hover:text-white transition border border-transparent hover:border-navy-700">
+                            <span>6. Devre Elemanları</span>
+                            <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-navy-950 text-slate-400 border border-navy-800">R/L/C/FET</span>
+                        </a>
+                        <a href="#dijital-elektronik" class="flex items-center justify-between px-3 py-2.5 rounded-xl text-slate-300 hover:bg-navy-800 hover:text-white transition border border-transparent hover:border-navy-700">
+                            <span>7. Dijital Elektronik</span>
+                            <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-navy-950 text-slate-400 border border-navy-800">0/1 & IC</span>
+                        </a>
+                        <a href="#olcum-aletleri" class="flex items-center justify-between px-3 py-2.5 rounded-xl text-slate-300 hover:bg-navy-800 hover:text-white transition border border-transparent hover:border-navy-700">
+                            <span>8. Ölçüm Aletleri</span>
+                            <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-navy-950 text-slate-400 border border-navy-800">Test</span>
                         </a>
                         <button onclick="switchMainTab('hesaplamalar')" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-white bg-navy-800 font-semibold border border-navy-600 mt-3 shadow-sm hover:bg-navy-700 transition text-left">
                             <span><i class="fa-solid fa-calculator mr-2 text-slate-300"></i>Hesaplamalara Geç</span>
@@ -168,7 +180,7 @@
                         Elektrik & Elektronik Kavramlar Rehberi
                     </h1>
                     <p class="text-slate-300 text-sm sm:text-base leading-relaxed font-normal">
-                        Atomik yapıdan temel büyüklüklere, DC ve AC devre analizinden faz, güç faktörü, empedans, devre durumları ve elektriksel güvenliğe kadar kapsamlı kavram rehberi.
+                        Atomik yapıdan temel büyüklüklere ve EMK'ye, DC ve AC analizden devre elemanlarına, dijital elektroniğe ve ölçüm aletlerine kadar kapsamlı teknik rehber.
                     </p>
                 </div>
             </div>
@@ -208,11 +220,11 @@
                 </div>
             </section>
 
-            <!-- SECTION 1: TEMEL BÜYÜKLÜKLER -->
+            <!-- SECTION 1: TEMEL BÜYÜKLÜKLER & EMK -->
             <section id="temel-buyuklukler" class="doc-section space-y-6 scroll-mt-24">
                 <div class="flex items-center space-x-3 border-b border-navy-800 pb-3">
                     <div class="w-8 h-8 rounded-lg bg-white text-navy-950 flex items-center justify-center font-black text-sm">01</div>
-                    <h2 class="text-2xl font-bold tracking-tight text-white">Temel Elektriksel Büyüklükler</h2>
+                    <h2 class="text-2xl font-bold tracking-tight text-white">Temel Elektriksel Büyüklükler ve EMK</h2>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -261,6 +273,25 @@
                         </div>
                         <div class="pt-2 border-t border-navy-800 font-mono text-xs text-slate-300">
                             Formül: <span class="text-white font-bold">R = V / I</span> veya <span class="text-white font-bold">R = ρ · (L / A)</span>
+                        </div>
+                    </div>
+
+                    <!-- EMK (Elektromotor Kuvvet) -->
+                    <div class="p-5 rounded-2xl bg-navy-900 border border-navy-800 flex flex-col justify-between space-y-3 md:col-span-2">
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between">
+                                <h3 class="font-bold text-base text-white">Elektromotor Kuvvet — EMK (ε / E)</h3>
+                                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-navy-950 text-slate-300 border border-navy-800">Volt [V]</span>
+                            </div>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                <strong>Tanımı:</strong> Kimyasal, manyetik, mekanik veya ışığa bağlı (fotovoltaik) enerjiyi elektriksel potansiyel enerjiye dönüştüren kaynağın (pil, jeneratör, güneş paneli) birim yük başına sağladığı toplam enerjidir. Adında "kuvvet" geçse de bir Newton kuvveti değil, bir <strong>potansiyel fark (Volt)</strong> büyüklüğüdür.
+                            </p>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                <strong>Doğrudan Gerilim ile Farkı:</strong> <strong>EMK</strong>, kaynağın ürettiği toplam itici potansiyeldir (devrede akım çekilmediği veya açık devre koşulundaki kaynak potansiyelidir). <strong>Gerilim (uç gerilimi)</strong> ise iki nokta arasındaki potansiyel farktır; kaynak bir yüke akım verdiğinde kaynağın kendi <strong>iç direnci (r_iç)</strong> üzerinde bir gerilim düşümü (I · r_iç) oluşur. Bu nedenle yük bağlıyken uçlardaki gerilim, EMK'den daha düşük olur: <strong>V = EMK - (I · r_iç)</strong>.
+                            </p>
+                        </div>
+                        <div class="pt-2 border-t border-navy-800 font-mono text-xs text-slate-300">
+                            İlişki: <span class="text-white font-bold">EMK = I · (R_dış + r_iç)</span> &nbsp;|&nbsp; Uç Gerilimi: <span class="text-white font-bold">V = EMK - I · r_iç</span>
                         </div>
                     </div>
 
@@ -734,6 +765,244 @@
                         <div class="pt-2 border-t border-navy-800 font-mono text-xs text-slate-300">
                             Denge Kuralı: <span class="text-white font-bold">I_kaçak = I_faz - I_nötr</span> (Normalde 0'a çok yakın)
                         </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 6: DEVRE ELEMANLARI (PASİF VE YARI İLETKEN) -->
+            <section id="devre-elemanlari" class="doc-section space-y-6 scroll-mt-24">
+                <div class="flex items-center space-x-3 border-b border-navy-800 pb-3">
+                    <div class="w-8 h-8 rounded-lg bg-white text-navy-950 flex items-center justify-center font-black text-sm">06</div>
+                    <h2 class="text-2xl font-bold tracking-tight text-white">Devre Elemanları</h2>
+                </div>
+
+                <!-- 6A: PASİF DEVRE ELEMANLARI (TAMAMI) -->
+                <div class="space-y-4">
+                    <h3 class="font-mono text-xs uppercase tracking-widest text-slate-400">Pasif Devre Elemanları</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        Kendi başına enerji üretmeyen; enerjiyi ısı olarak harcayan, manyetik veya elektrik alanda depolayan, dönüştüren ya da devreyi açıp kapatan elemanlardır.
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
+                        <div class="p-5 rounded-2xl bg-navy-900 border border-navy-800 space-y-2">
+                            <h4 class="font-bold text-sm text-white">Direnç (Rezistör)</h4>
+                            <p class="text-slate-300 leading-relaxed">
+                                <strong>Tanım:</strong> Akıma karşı direnç gösteren pasif elemandır.<br>
+                                <strong>Ne İşe Yarar:</strong> Devredeki akımı sınırlar, gerilim böler ve fazla enerjiyi ısıya dönüştürür.
+                            </p>
+                        </div>
+
+                        <div class="p-5 rounded-2xl bg-navy-900 border border-navy-800 space-y-2">
+                            <h4 class="font-bold text-sm text-white">Kondansatör (Kapasitör)</h4>
+                            <p class="text-slate-300 leading-relaxed">
+                                <strong>Tanım:</strong> İletken plakalar arasında yalıtkan bulunan yük depolama elemanıdır.<br>
+                                <strong>Ne İşe Yarar:</strong> Elektrik enerjisini elektrik alanda depolar, DC'yi engelleyip AC'yi geçirir, gerilim dalgalanmalarını filtreler ve zamanlama devrelerinde kullanılır.
+                            </p>
+                        </div>
+
+                        <div class="p-5 rounded-2xl bg-navy-900 border border-navy-800 space-y-2">
+                            <h4 class="font-bold text-sm text-white">Bobin (İndüktör)</h4>
+                            <p class="text-slate-300 leading-relaxed">
+                                <strong>Tanım:</strong> İletken telin nüve üzerine sarılmasıyla oluşan manyetik elemandır.<br>
+                                <strong>Ne İşe Yarar:</strong> Enerjiyi manyetik alanda depolar, akımdaki ani değişimlere karşı koyar, filtreleme ve rezonans devrelerinde görev alır.
+                            </p>
+                        </div>
+
+                        <div class="p-5 rounded-2xl bg-navy-900 border border-navy-800 space-y-2">
+                            <h4 class="font-bold text-sm text-white">Transformatör (Trafo)</h4>
+                            <p class="text-slate-300 leading-relaxed">
+                                <strong>Tanım:</strong> Ortak manyetik nüve üzerinde sarılmış en az iki bobinden oluşan elektromanyetik elemandır.<br>
+                                <strong>Ne İşe Yarar:</strong> AC gerilimi ve akımı istenen seviyeye yükseltir veya düşürür, devreleri elektriksel olarak izole eder.
+                            </p>
+                        </div>
+
+                        <div class="p-5 rounded-2xl bg-navy-900 border border-navy-800 space-y-2">
+                            <h4 class="font-bold text-sm text-white">Anahtar ve Röle</h4>
+                            <p class="text-slate-300 leading-relaxed">
+                                <strong>Tanım:</strong> Mekanik veya elektromanyetik (bobinli) kontak yapısına sahip anahtarlama elemanlarıdır.<br>
+                                <strong>Ne İşe Yarar:</strong> Devre yolunu açıp kapatarak akımı kontrol eder; röleler düşük güçlü sinyallerle yüksek güçlü hatları anahtarlar.
+                            </p>
+                        </div>
+
+                        <div class="p-5 rounded-2xl bg-navy-900 border border-navy-800 space-y-2">
+                            <h4 class="font-bold text-sm text-white">Sigorta</h4>
+                            <p class="text-slate-300 leading-relaxed">
+                                <strong>Tanım:</strong> Belirli akım sınırında eriyen veya devreyi açan koruma elemanıdır.<br>
+                                <strong>Ne İşe Yarar:</strong> Aşırı akım ve kısa devre durumlarında devreyi keserek kabloları, cihazları ve yangın riskini önler.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 6B: YARI İLETKEN DEVRE ELEMANLARI (TAMAMI) -->
+                <div class="space-y-4 pt-2">
+                    <h3 class="font-mono text-xs uppercase tracking-widest text-slate-400">Yarı İletken Devre Elemanları</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        İletkenlikleri iletken ile yalıtkan arasında yer alan; gerilim, akım, ışık veya sıcaklıkla kontrol edilebilen yarı iletken malzemelerden (silisyum, germanyum vb.) üretilen elemanlardır.
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
+                        <div class="p-5 rounded-2xl bg-navy-900 border border-navy-800 space-y-2">
+                            <h4 class="font-bold text-sm text-white">PN Diyot</h4>
+                            <p class="text-slate-300 leading-relaxed">
+                                <strong>Tanım:</strong> P ve N tipi yarı iletkenlerin birleşiminden oluşan iki uçlu elemandır.<br>
+                                <strong>Ne İşe Yarar:</strong> Akımı tek yönde geçirir; AC'yi DC'ye doğrultma, ters kutup koruması ve koruma amaçlı kullanılır.
+                            </p>
+                        </div>
+
+                        <div class="p-5 rounded-2xl bg-navy-900 border border-navy-800 space-y-2">
+                            <h4 class="font-bold text-sm text-white">Zener Diyot</h4>
+                            <p class="text-slate-300 leading-relaxed">
+                                <strong>Tanım:</strong> Ters yönde belirli bir kırılma geriliminde kararlı çalışacak şekilde üretilen diyottur.<br>
+                                <strong>Ne İşe Yarar:</strong> Gerilimi sabit tutar (regülasyon) ve hassas devreleri aşırı gerilimden korur.
+                            </p>
+                        </div>
+
+                        <div class="p-5 rounded-2xl bg-navy-900 border border-navy-800 space-y-2">
+                            <h4 class="font-bold text-sm text-white">LED ve Fotodiyot</h4>
+                            <p class="text-slate-300 leading-relaxed">
+                                <strong>Tanım:</strong> Elektriği ışığa çeviren (LED) veya ışığı elektrik sinyaline dönüştüren yarı iletken diyotlardır.<br>
+                                <strong>Ne İşe Yarar:</strong> LED aydınlatma ve gösterge sağlar; fotodiyot optik sensör ve haberleşmede ışığı algılar.
+                            </p>
+                        </div>
+
+                        <div class="p-5 rounded-2xl bg-navy-900 border border-navy-800 space-y-2">
+                            <h4 class="font-bold text-sm text-white">BJT Transistör (NPN / PNP)</h4>
+                            <p class="text-slate-300 leading-relaxed">
+                                <strong>Tanım:</strong> İki PN eklemli, akım kontrollü üç bacaklı (Base, Collector, Emitter) yarı iletken elemandır.<br>
+                                <strong>Ne İşe Yarar:</strong> Sinyalleri yükseltir (amplifikasyon) ve elektronik anahtarlama yapar.
+                            </p>
+                        </div>
+
+                        <div class="p-5 rounded-2xl bg-navy-900 border border-navy-800 space-y-2">
+                            <h4 class="font-bold text-sm text-white">MOSFET ve JFET</h4>
+                            <p class="text-slate-300 leading-relaxed">
+                                <strong>Tanım:</strong> Kanal iletimi Gate gerilimiyle kontrol edilen alan etkili transistörlerdir (FET).<br>
+                                <strong>Ne İşe Yarar:</strong> Yüksek hızda ve düşük kayıpla anahtarlama, güç kaynakları, motor sürücüler ve yükselteçlerde kullanılır.
+                            </p>
+                        </div>
+
+                        <div class="p-5 rounded-2xl bg-navy-900 border border-navy-800 space-y-2">
+                            <h4 class="font-bold text-sm text-white">Tristör (SCR), Triyak ve Optokuplör</h4>
+                            <p class="text-slate-300 leading-relaxed">
+                                <strong>Tanım:</strong> Tetiklemeli güç anahtarları (SCR, Triyak) ve LED + fotodetektör içeren izolasyon elemanıdır (Optokuplör).<br>
+                                <strong>Ne İşe Yarar:</strong> AC güç/dimmer kontrolü sağlar; optokuplör düşük ve yüksek gerilim devrelerini ışıkla izole eder.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 7: DİJİTAL ELEKTRONİK -->
+            <section id="dijital-elektronik" class="doc-section space-y-6 scroll-mt-24">
+                <div class="flex items-center space-x-3 border-b border-navy-800 pb-3">
+                    <div class="w-8 h-8 rounded-lg bg-white text-navy-950 flex items-center justify-center font-black text-sm">07</div>
+                    <h2 class="text-2xl font-bold tracking-tight text-white">Dijital Elektronik</h2>
+                </div>
+
+                <div class="p-6 rounded-2xl bg-navy-900 border border-navy-800 space-y-4">
+                    <h3 class="font-bold text-base text-white">Dijital Elektronik Nedir?</h3>
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                        Sinyalleri sürekli değişen analog değerler yerine ayrık mantık seviyeleriyle —genellikle <strong>0 (LOJİK DÜŞÜK / 0V)</strong> ve <strong>1 (LOJİK YÜKSEK / örneğin 3.3V veya 5V)</strong>— işleyen elektronik dalıdır. Gürültüye dayanıklı, tekrarlanabilir ve karmaşık işlemler yapmaya uygundur; bilgisayarların, akıllı cihazların ve otomasyon sistemlerinin temelidir.
+                    </p>
+                </div>
+
+                <!-- Lojik Kapılar -->
+                <div class="p-6 rounded-2xl bg-navy-900 border border-navy-800 space-y-4">
+                    <h3 class="font-bold text-xs uppercase tracking-widest text-slate-400 font-mono">Lojik Kapılar (Logic Gates)</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        <strong>Tanım ve İşlevi:</strong> Boolean cebrine göre çalışan, bir veya daha fazla dijital girişi alıp belirli mantık kuralına göre tek bir dijital çıkış üreten temel sayısal devre bloklarıdır. Karar verme ve veri işleme işlemlerinin yapı taşlarıdır.
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+                        <div class="p-4 rounded-xl bg-navy-950 border border-navy-800 space-y-1">
+                            <div class="font-mono font-bold text-white">VE (AND) Kapısı</div>
+                            <p class="text-slate-300">Tüm girişler <strong>1</strong> ise çıkış <strong>1</strong>, aksi halde <strong>0</strong> olur. Koşulların birlikte sağlanmasını kontrol eder.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-navy-950 border border-navy-800 space-y-1">
+                            <div class="font-mono font-bold text-white">VEYA (OR) Kapısı</div>
+                            <p class="text-slate-300">Girişlerden en az biri <strong>1</strong> ise çıkış <strong>1</strong>, hepsi <strong>0</strong> ise çıkış <strong>0</strong> olur.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-navy-950 border border-navy-800 space-y-1">
+                            <div class="font-mono font-bold text-white">DEĞİL (NOT / Inverter) Kapısı</div>
+                            <p class="text-slate-300">Tek girişi tersler: giriş <strong>1</strong> ise çıkış <strong>0</strong>, giriş <strong>0</strong> ise çıkış <strong>1</strong> olur.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-navy-950 border border-navy-800 space-y-1">
+                            <div class="font-mono font-bold text-white">VE DEĞİL (NAND) Kapısı</div>
+                            <p class="text-slate-300">AND çıkışının tersidir; tüm girişler <strong>1</strong> iken çıkış <strong>0</strong>, diğer durumlarda <strong>1</strong>'dir. Evrensel kapıdır.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-navy-950 border border-navy-800 space-y-1">
+                            <div class="font-mono font-bold text-white">VEYA DEĞİL (NOR) Kapısı</div>
+                            <p class="text-slate-300">OR çıkışının tersidir; yalnızca tüm girişler <strong>0</strong> olduğunda çıkış <strong>1</strong> verir. Evrensel kapıdır.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-navy-950 border border-navy-800 space-y-1">
+                            <div class="font-mono font-bold text-white">XOR ve XNOR Kapıları</div>
+                            <p class="text-slate-300"><strong>XOR (Özel Veya):</strong> Girişler farklıysa <strong>1</strong>, aynıysa <strong>0</strong>. <strong>XNOR:</strong> Girişler aynıysa <strong>1</strong>, farklıysa <strong>0</strong>.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Entegre Devreler -->
+                <div class="p-6 rounded-2xl bg-navy-900 border border-navy-800 space-y-4">
+                    <h3 class="font-bold text-xs uppercase tracking-widest text-slate-400 font-mono">Entegre Devreler (Integrated Circuits - IC)</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        <strong>Tanım:</strong> Milyonlarca hatta milyarlarca transistör, diyot, direnç ve kapasitörün tek bir yarı iletken (genellikle silisyum) yonga üzerinde minyatürleştirilerek birleştirilmesiyle oluşturulan elektronik devrelerdir.
+                    </p>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        <strong>Ne İşe Yarar:</strong> Devre boyutunu ve enerji tüketimini küçültür, hızı ve güvenilirliği artırır. Lojik kapı entegreleri (74xx / 40xx serisi), flip-flop ve sayıcılar, bellek yongaları, mikrodenetleyiciler, mikroişlemciler ve voltaj regülatörleri gibi pek çok işlevi tek bir pakette sunar.
+                    </p>
+                </div>
+            </section>
+
+            <!-- SECTION 8: ÖLÇÜM ALETLERİ -->
+            <section id="olcum-aletleri" class="doc-section space-y-6 scroll-mt-24">
+                <div class="flex items-center space-x-3 border-b border-navy-800 pb-3">
+                    <div class="w-8 h-8 rounded-lg bg-white text-navy-950 flex items-center justify-center font-black text-sm">08</div>
+                    <h2 class="text-2xl font-bold tracking-tight text-white">Ölçüm Aletleri</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
+                    <div class="p-5 rounded-2xl bg-navy-900 border border-navy-800 space-y-2">
+                        <h3 class="font-bold text-sm text-white">Multimetre (Avometre)</h3>
+                        <p class="text-slate-300 leading-relaxed">
+                            Piyasada en yaygın kullanılan temel ölçüm cihazıdır. DC/AC gerilim (Volt), akım (Amper) ve direnç (Ohm) ölçer; çoğu modelde süreklilik (bip), diyot testi, kapasite ve sıcaklık ölçümü de bulunur.
+                        </p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-navy-900 border border-navy-800 space-y-2">
+                        <h3 class="font-bold text-sm text-white">Osiloskop</h3>
+                        <p class="text-slate-300 leading-relaxed">
+                            Elektriksel sinyallerin zaman içindeki gerilim değişimini ekranda dalga şekli olarak gösterir. Sinyalin genliğini, frekansını, periyodunu, faz farkını ve parazit/bozulmaları görsel olarak analiz etmeye yarar.
+                        </p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-navy-900 border border-navy-800 space-y-2">
+                        <h3 class="font-bold text-sm text-white">Pensampermetre</h3>
+                        <p class="text-slate-300 leading-relaxed">
+                            İletkeni kesmeden veya devreyi açmadan, çenesini kablonun etrafına kapatarak manyetik alan üzerinden akım ölçen cihazdır. Pano, tesisat ve yüksek akımlı hatlarda pratik ve güvenli ölçüm sağlar.
+                        </p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-navy-900 border border-navy-800 space-y-2">
+                        <h3 class="font-bold text-sm text-white">Ayarlı DC Güç Kaynağı</h3>
+                        <p class="text-slate-300 leading-relaxed">
+                            Devreleri test etmek ve beslemek için kullanılan, çıkış gerilimi ve akım sınırı ayarlanabilen laboratuvar kaynağıdır. Akım sınırlama özelliği sayesinde hatalı bağlantılarda devrenin yanmasını önlemeye yardımcı olur.
+                        </p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-navy-900 border border-navy-800 space-y-2">
+                        <h3 class="font-bold text-sm text-white">LCR Metre</h3>
+                        <p class="text-slate-300 leading-relaxed">
+                            Pasif elemanların Endüktans (L), Kapasitans (C) ve Direnç (R) değerlerini (ayrıca empedans, reaktans ve kalite faktörü gibi parametreleri) belirli test frekanslarında hassas olarak ölçer.
+                        </p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-navy-900 border border-navy-800 space-y-2">
+                        <h3 class="font-bold text-sm text-white">Lojik Analizör ve Frekansmetre</h3>
+                        <p class="text-slate-300 leading-relaxed">
+                            <strong>Lojik Analizör:</strong> Çok kanallı dijital sinyalleri ve protokolleri (UART, I2C, SPI vb.) yakalayıp zamanlama analizine sunar.<br>
+                            <strong>Frekansmetre:</strong> Periyodik sinyallerin frekansını yüksek hassasiyetle sayar ve gösterir.
+                        </p>
                     </div>
                 </div>
             </section>
