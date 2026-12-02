@@ -77,10 +77,35 @@
                 <button onclick="toggleMobileSidebar()" class="lg:hidden p-2 rounded-lg text-slate-300 hover:bg-navy-800 hover:text-white">
                     <i class="fa-solid fa-bars text-lg"></i>
                 </button>
-                <a href="#" onclick="showHome(); return false;" class="flex items-center space-x-3 group">
-                    <div class="w-9 h-9 rounded-full bg-navy-900 border-2 border-sky-400 flex items-center justify-center text-sky-400 shadow-md group-hover:scale-105 transition">
-                        <i class="fa-solid fa-wave-square text-sm"></i>
-                    </div>
+                <a href="#" onclick="showHome(); return false;" class="flex items-center space-x-2.5 group">
+                    <!-- Açık Mavi Multimetre İkonu -->
+                    <svg class="w-8 h-8 shrink-0 group-hover:scale-105 transition" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <!-- Gövde -->
+                        <rect x="8" y="8" width="48" height="72" rx="7" fill="#0d99d5"/>
+                        <!-- Ekran -->
+                        <rect x="15" y="15" width="34" height="19" rx="2.5" fill="#070c18"/>
+                        <!-- Ekrandaki V Harfi -->
+                        <path d="M27 19.5L32 29.5L37 19.5" stroke="#0d99d5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                        <!-- Kadran Dairesi -->
+                        <circle cx="32" cy="53" r="11" stroke="#070c18" stroke-width="3"/>
+                        <!-- Kadran İbresi -->
+                        <path d="M28.5 56.5L35.5 49.5" stroke="#070c18" stroke-width="3" stroke-linecap="round"/>
+                        <!-- Alt Soket Delikleri -->
+                        <circle cx="22" cy="72" r="3" stroke="#070c18" stroke-width="2.2"/>
+                        <circle cx="42" cy="72" r="3" stroke="#070c18" stroke-width="2.2"/>
+                        <!-- Sol Prob Kablosu -->
+                        <path d="M22 75V83C22 88.5 26.5 92 32 92H63C68.5 92 72 88.5 72 83V60" stroke="#0d99d5" stroke-width="3.2" stroke-linecap="round"/>
+                        <!-- Sağ Prob Kablosu -->
+                        <path d="M42 75V78C42 82.5 45.5 85 50 85H79C83.5 85 87 82.5 87 78V60" stroke="#0d99d5" stroke-width="3.2" stroke-linecap="round"/>
+                        <!-- Sol Prob Gövdesi ve Ucu -->
+                        <rect x="68" y="33" width="8" height="27" rx="2.5" fill="#0d99d5"/>
+                        <path d="M70 33V25H74V33" fill="#0d99d5"/>
+                        <path d="M72 25V16" stroke="#0d99d5" stroke-width="2.6" stroke-linecap="round"/>
+                        <!-- Sağ Prob Gövdesi ve Ucu -->
+                        <rect x="83" y="33" width="8" height="27" rx="2.5" fill="#0d99d5"/>
+                        <path d="M85 33V25H89V33" fill="#0d99d5"/>
+                        <path d="M87 25V16" stroke="#0d99d5" stroke-width="2.6" stroke-linecap="round"/>
+                    </svg>
                     <div class="leading-none">
                         <span class="block font-black text-base tracking-wide text-white">MULTİMETRE</span>
                         <span class="block font-mono text-[10px] font-bold tracking-widest text-sky-400 mt-0.5">PORTAL</span>
