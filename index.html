@@ -1036,14 +1036,53 @@
                     </div>
                 </section>
 
-                <!-- SAYFA 6: DEVRE ELEMANLARI (AKTİF VE PASİF) -->
-                <section id="page-sec-6" class="topic-page hidden space-y-8">
+                <!-- SAYFA 6: DEVRE ELEMANLARI (AYRI KARTLAR & AYRI GÖRÜNÜMLER) -->
+                <section id="page-sec-6" class="topic-page hidden space-y-6">
                     <div class="bg-navy-900 text-white rounded-2xl p-6 sm:p-8 shadow-md">
                         <h2 class="text-2xl sm:text-3xl font-black">Devre Elemanları</h2>
                     </div>
 
-                    <!-- BAŞLIK 1: AKTİF DEVRE ELEMANLARI -->
-                    <div id="aktifDevreElemanlari" class="space-y-6">
+                    <!-- BAŞLANGIÇ: AYRI TIKLANABİLİR KARTLAR (AŞAĞI KAYDIRMADAN AÇILIR) -->
+                    <div id="devreElemanlariSecim" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <article onclick="openComponentSubView('aktif')" class="topic-card cursor-pointer bg-white rounded-xl border border-slate-300 p-6 flex flex-col justify-between shadow-sm space-y-4">
+                            <div class="space-y-2">
+                                <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-navy-700">BÖLÜM</span>
+                                <h3 class="text-xl font-extrabold text-navy-950">Aktif Devre Elemanları</h3>
+                                <p class="text-xs text-slate-600 leading-relaxed">
+                                    Sinyalleri yükseltebilen, anahtarlayabilen, doğrultabilen, mantıksal işlem yapabilen veya enerji sağlayabilen/dönüştürebilen elemanlar.
+                                </p>
+                            </div>
+                            <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-navy-800">
+                                <span>Aktif Elemanları Aç</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </div>
+                        </article>
+
+                        <article onclick="openComponentSubView('pasif')" class="topic-card cursor-pointer bg-white rounded-xl border border-slate-300 p-6 flex flex-col justify-between shadow-sm space-y-4">
+                            <div class="space-y-2">
+                                <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-navy-700">BÖLÜM</span>
+                                <h3 class="text-xl font-extrabold text-navy-950">Pasif Devre Elemanları</h3>
+                                <p class="text-xs text-slate-600 leading-relaxed">
+                                    Devreye güç kazandıramayan, akım ve gerilimi pasif olarak etkileyen, ölçen, bağlayan veya depolayan devre elemanları.
+                                </p>
+                            </div>
+                            <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-navy-800">
+                                <span>Pasif Elemanları Aç</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- AYRI GÖRÜNÜM 1: AKTİF DEVRE ELEMANLARI -->
+                    <div id="aktifDevreElemanlari" class="hidden space-y-6">
+                        <div class="bg-white rounded-xl border border-slate-300 p-4 flex items-center justify-between shadow-sm">
+                            <button onclick="backToComponentCards()" class="px-4 py-2 rounded-lg bg-navy-900 text-white text-xs font-bold hover:bg-navy-800 transition flex items-center space-x-2">
+                                <i class="fa-solid fa-arrow-left"></i>
+                                <span>Aktif / Pasif Seçimine Dön</span>
+                            </button>
+                            <span class="text-xs font-mono font-bold text-navy-950 uppercase">Aktif Devre Elemanları</span>
+                        </div>
+
                         <div class="bg-white rounded-xl border border-slate-300 p-5 shadow-sm">
                             <h3 class="text-xl font-black text-navy-950">Aktif Devre Elemanları</h3>
                             <p class="text-xs text-slate-600 mt-1 leading-relaxed">
@@ -1215,7 +1254,7 @@
                                         <div class="font-bold text-navy-950">Silikon Kontrollü Doğrultucu (SCR)</div>
                                         <p class="text-slate-700"><strong>Tanımı:</strong> Anot, katot ve kapı (gate) uçlarına sahip, tetiklendikten sonra akım sıfıra düşene kadar iletimde kalan yarı iletken anahtardır.</p>
                                         <p class="text-slate-700"><strong>Ne İşe Yarar:</strong> Tek yönde yüksek güç anahtarlaması ve faz kontrollü doğrultma yapar.</p>
-                                        <p class="text-slate-600"><strong>Nerelerde Kullanılır:</strong> Güç kontrol devreleri, doğrultucular, motor hız kontrolü ve aşırı gerilim karga/koruma devrelerinde.</p>
+                                        <p class="text-slate-600"><strong>Nerelerde Kullanılır:</strong> Güç kontrol devreleri, doğrultucular, motor hız kontrolü ve aşırı gerilim koruma devrelerinde.</p>
                                     </div>
                                     <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1">
                                         <div class="font-bold text-navy-950">Triyak</div>
@@ -1636,10 +1675,336 @@
                         </div>
                     </div>
 
-                    <!-- BAŞLIK 2: PASİF DEVRE ELEMANLARI (BOŞ BIRAKILDI) -->
-                    <div id="pasifDevreElemanlari" class="space-y-4">
+                    <!-- AYRI GÖRÜNÜM 2: PASİF DEVRE ELEMANLARI -->
+                    <div id="pasifDevreElemanlari" class="hidden space-y-6">
+                        <div class="bg-white rounded-xl border border-slate-300 p-4 flex items-center justify-between shadow-sm">
+                            <button onclick="backToComponentCards()" class="px-4 py-2 rounded-lg bg-navy-900 text-white text-xs font-bold hover:bg-navy-800 transition flex items-center space-x-2">
+                                <i class="fa-solid fa-arrow-left"></i>
+                                <span>Aktif / Pasif Seçimine Dön</span>
+                            </button>
+                            <span class="text-xs font-mono font-bold text-navy-950 uppercase">Pasif Devre Elemanları</span>
+                        </div>
+
                         <div class="bg-white rounded-xl border border-slate-300 p-5 shadow-sm">
                             <h3 class="text-xl font-black text-navy-950">Pasif Devre Elemanları</h3>
+                            <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                                Devreye güç kazandıramayan bileşenlere pasif aygıtlar denir. Bu cihazlar devredeki akım (enerji) akışını kontrol edemez ve çalışması için aktif cihazların yardımına ihtiyaç duyar. Pasif cihazlar için bazı örnekler dirençler, indüktörler ve kapasitörlerdir.
+                            </p>
+                        </div>
+
+                        <!-- DİRENÇLER -->
+                        <div class="space-y-3">
+                            <h4 class="font-mono text-xs uppercase tracking-widest text-navy-800 font-bold px-1">Dirençler</h4>
+                            <div class="bg-white rounded-xl border border-slate-300 p-5 space-y-4 shadow-sm text-xs">
+                                <p class="text-slate-700 leading-relaxed">
+                                    Direnç, akımı devreye uygulanan gerilim ile doğru orantılı olarak geçirir veya akıma direnç gösterir (Ohm Kanunu'na göre).
+                                </p>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                                    <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1">
+                                        <div class="font-bold text-navy-950">Direnç</div>
+                                        <p class="text-slate-700"><strong>Tanımı:</strong> Elektrik akımının geçişine karşı zorluk gösteren, uçları arasında gerilim düşümü oluşturan temel pasif elemandır.</p>
+                                        <p class="text-slate-700"><strong>Ne İşe Yarar:</strong> Akımı sınırlar, gerilim böler ve devredeki çalışma noktalarını ayarlar.</p>
+                                        <p class="text-slate-600"><strong>Nerelerde Kullanılır:</strong> LED akım sınırlama, gerilim bölücüler, sensör/mikrodenetleyici çekme (pull-up/pull-down) hatları ve tüm elektronik kartlarda.</p>
+                                    </div>
+                                    <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1">
+                                        <div class="font-bold text-navy-950">Potansiyometre</div>
+                                        <p class="text-slate-700"><strong>Tanımı:</strong> Sürgülü veya döner hareketle direnç değeri dışarıdan manuel olarak ayarlanabilen üç uçlu değişken dirençtir.</p>
+                                        <p class="text-slate-700"><strong>Ne İşe Yarar:</strong> Ayarlanabilir gerilim bölücü veya değişken direnç olarak sinyal/güç seviyesini kontrol eder.</p>
+                                        <p class="text-slate-600"><strong>Nerelerde Kullanılır:</strong> Ses/ses tonu ayarları, ışık dimmerleri, ekran parlaklık ayarı ve kontrol panellerinde.</p>
+                                    </div>
+                                    <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1">
+                                        <div class="font-bold text-navy-950">Trimpot</div>
+                                        <p class="text-slate-700"><strong>Tanımı:</strong> Tornavida gibi bir aletle nadiren veya kalibrasyon sırasında ayarlanan küçük boyutlu değişken dirençtir.</p>
+                                        <p class="text-slate-700"><strong>Ne İşe Yarar:</strong> Devredeki kazanç, ofset, referans veya eşik değerinin ince ayarını ve kalibrasyonunu yapar.</p>
+                                        <p class="text-slate-600"><strong>Nerelerde Kullanılır:</strong> Güç kaynakları, sensör kartları, ölçüm cihazları ve PCB üzerindeki kalibrasyon noktalarında.</p>
+                                    </div>
+                                    <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1">
+                                        <div class="font-bold text-navy-950">Termistör</div>
+                                        <p class="text-slate-700"><strong>Tanımı:</strong> Sıcaklık değişimine karşı direnci belirgin şekilde değişen (NTC veya PTC) sıcaklığa duyarlı dirençtir.</p>
+                                        <p class="text-slate-700"><strong>Ne İşe Yarar:</strong> Sıcaklığı ölçer veya aşırı ısınmada akımı sınırlayıp koruma sağlar.</p>
+                                        <p class="text-slate-600"><strong>Nerelerde Kullanılır:</strong> Termometre/sıcaklık sensörleri, batarya/güç kaynağı ısıl koruması, klima ve beyaz eşyalarda.</p>
+                                    </div>
+                                    <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1">
+                                        <div class="font-bold text-navy-950">Entegre Direnç</div>
+                                        <p class="text-slate-700"><strong>Tanımı:</strong> Tek bir paket veya yarı iletken/seramik yapı içinde birden fazla direncin bir arada bulunduğu direnç dizisi veya tümleşik dirençtir.</p>
+                                        <p class="text-slate-700"><strong>Ne İşe Yarar:</strong> Birden fazla hat için aynı anda direnç/bölücü/pull-up görevi görerek yer ve montaj kolaylığı sağlar.</p>
+                                        <p class="text-slate-600"><strong>Nerelerde Kullanılır:</strong> Dijital veri/adres hatları, pull-up/pull-down dizileri, mikrodenetleyici kartları ve yoğun PCB tasarımlarında.</p>
+                                    </div>
+                                    <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1">
+                                        <div class="font-bold text-navy-950">Foto Direnç (LDR)</div>
+                                        <p class="text-slate-700"><strong>Tanımı:</strong> Üzerine düşen ışık şiddeti arttıkça direnci azalan ışığa duyarlı dirençtir.</p>
+                                        <p class="text-slate-700"><strong>Ne İşe Yarar:</strong> Ortam aydınlık/karanlık seviyesini algılayarak elektriksel kontrol sinyali üretilmesine yardımcı olur.</p>
+                                        <p class="text-slate-600"><strong>Nerelerde Kullanılır:</strong> Otomatik gece lambaları, sokak aydınlatma sensörleri, ışık sayaçları ve basit optik algılamalarda.</p>
+                                    </div>
+                                    <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1">
+                                        <div class="font-bold text-navy-950">Memristor</div>
+                                        <p class="text-slate-700"><strong>Tanımı:</strong> Üzerinden geçen akım yükünün tarihçesine göre direncini "hatırlayabilen" (değiştirebilen ve koruyabilen) iki uçlu pasif elemandır.</p>
+                                        <p class="text-slate-700"><strong>Ne İşe Yarar:</strong> Geçmişteki akım/gerilim etkisine bağlı olarak değişken direnç ve bellek/analojik ağırlık davranışı sunar.</p>
+                                        <p class="text-slate-600"><strong>Nerelerde Kullanılır:</strong> Nöromorfik/yapay zeka donanımları, bellek mimarileri ve yeni nesil analog hesaplama araştırmalarında.</p>
+                                    </div>
+                                    <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1">
+                                        <div class="font-bold text-navy-950">Varistör</div>
+                                        <p class="text-slate-700"><strong>Tanımı:</strong> Uçlarına uygulanan voltaj değerine bağlı olarak direnci değişen (belirli gerilim üzerinde hızla düşen) gerilime bağımlı dirençtir.</p>
+                                        <p class="text-slate-700"><strong>Ne İşe Yarar:</strong> Ani gerilim yükselmelerinde direncini düşürüp darbe akımını sönümleyerek devreyi korur.</p>
+                                        <p class="text-slate-600"><strong>Nerelerde Kullanılır:</strong> Şebeke girişleri, priz/hat aşırı gerilim koruyucuları, güç kaynakları ve endüstriyel panolarda.</p>
+                                    </div>
+                                    <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1">
+                                        <div class="font-bold text-navy-950">Direnç Rezistans Teli</div>
+                                        <p class="text-slate-700"><strong>Tanımı:</strong> Özdirenci yüksek ve ısınmaya dayanıklı alaşımlardan (örneğin nikel-krom) üretilen direnç telidir.</p>
+                                        <p class="text-slate-700"><strong>Ne İşe Yarar:</strong> Akım geçirildiğinde elektrik enerjisini verimli biçimde ısıya dönüştürür veya tel direnç sağlar.</p>
+                                        <p class="text-slate-600"><strong>Nerelerde Kullanılır:</strong> Isıtıcı rezistanslar, fırın/ütü/fön cihazları, şönt/yük dirençleri ve test yüklerinde.</p>
+                                    </div>
+                                    <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1">
+                                        <div class="font-bold text-navy-950">Isıtma Elemanı</div>
+                                        <p class="text-slate-700"><strong>Tanımı:</strong> Joule ısıtması ilkesiyle elektrik enerjisini doğrudan ısı enerjisine çevirmek için tasarlanmış dirençli bileşendir.</p>
+                                        <p class="text-slate-700"><strong>Ne İşe Yarar:</strong> Ortamı, sıvıyı, havayı veya yüzeyi kontrollü şekilde ısıtır.</p>
+                                        <p class="text-slate-600"><strong>Nerelerde Kullanılır:</strong> Su ısıtıcıları, elektrikli sobalar, fırınlar, endüstriyel ısıtıcılar ve beyaz eşyalarda.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- KONDANSATÖR (KAPASİTÖR) -->
+                        <div class="space-y-3">
+                            <h4 class="font-mono text-xs uppercase tracking-widest text-navy-800 font-bold px-1">Kondansatör (Kapasitör)</h4>
+                            <div class="bg-white rounded-xl border border-slate-300 p-5 space-y-4 shadow-sm text-xs">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                                    <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1">
+                                        <div class="font-bold text-navy-950">Kondansatör</div>
+                                        <p class="text-slate-700"><strong>Tanımı:</strong> İki iletken plaka ve aralarındaki dielektrik (yalıtkan) maddeden oluşan, elektrik yükünü elektrik alanda depolayan pasif elemandır.</p>
+                                        <p class="text-slate-700"><strong>Ne İşe Yarar:</strong> Enerji/yük depolar, gerilim dalgalanmalarını filtreler, AC sinyalleri geçirip DC'yi engeller ve zamanlama/rezonans devrelerinde görev alır.</p>
+                                        <p class="text-slate-600"><strong>Nerelerde Kullanılır:</strong> Güç kaynakları, filtre/kuplaj devreleri, zamanlayıcılar, motor yol verme ve hemen her elektronik devrede.</p>
+                                    </div>
+                                    <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1">
+                                        <div class="font-bold text-navy-950">Seramik Kondansatör</div>
+                                        <p class="text-slate-700"><strong>Tanımı:</strong> Dielektrik malzeme olarak seramik kullanan, genellikle kutupsuz ve küçük boyutlu kondansatör türüdür.</p>
+                                        <p class="text-slate-700"><strong>Ne İşe Yarar:</strong> Yüksek frekanslarda düşük endüktansla dekupaj (parazit bastırma), filtreleme ve zamanlama sağlar.</p>
+                                        <p class="text-slate-600"><strong>Nerelerde Kullanılır:</strong> Entegre besleme dekupajı, RF/yüksek frekans devreleri, osilatörler ve SMD/delikli kartlarda.</p>
+                                    </div>
+                                    <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1">
+                                        <div class="font-bold text-navy-950">Plastik Film Kondansatör</div>
+                                        <p class="text-slate-700"><strong>Tanımı:</strong> Dielektrik olarak ince plastik film (polipropilen, polyester vb.) kullanan kararlı ve düşük kayıplı kondansatör türüdür.</p>
+                                        <p class="text-slate-700"><strong>Ne İşe Yarar:</strong> Düşük kayıp, yüksek yalıtım direnci ve kararlı kapasitansla filtreleme, kuplaj ve AC/darbe uygulamaları sunar.</p>
+                                        <p class="text-slate-600"><strong>Nerelerde Kullanılır:</strong> Ses devreleri, AC filtreler, motor çalıştırma/kompanzasyon, snubber ve güç elektroniğinde.</p>
+                                    </div>
+                                    <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1">
+                                        <div class="font-bold text-navy-950">Elektrolitik Kondansatör</div>
+                                        <p class="text-slate-700"><strong>Tanımı:</strong> İnce oksit dielektrik tabaka ve elektrolit sayesinde küçük hacimde yüksek kapasitans sunan, çoğunlukla kutuplu kondansatör türüdür.</p>
+                                        <p class="text-slate-700"><strong>Ne İşe Yarar:</strong> Yüksek miktarda yük/enerji depolar ve düşük frekanslı ripple (dalgalanma) gerilimlerini yumuşatır/filtreler.</p>
+                                        <p class="text-slate-600"><strong>Nerelerde Kullanılır:</strong> AC/DC güç kaynakları, adaptörler, ses yükselteçleri ve enerji depolama katlarında.</p>
+                                    </div>
+                                    <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1">
+                                        <div class="font-bold text-navy-950">Süper Kapasitör</div>
+                                        <p class="text-slate-700"><strong>Tanımı:</strong> Geleneksel kondansatörlere göre çok daha yüksek kapasitans değerlerine ulaşabilen yüksek enerjili kapasitör türüdür.</p>
+                                        <p class="text-slate-700"><strong>Ne İşe Yarar:</strong> Hızlı şarj/deşarj kabiliyetiyle kısa süreli yüksek güç veya yedek enerji sağlar.</p>
+                                        <p class="text-slate-600"><strong>Nerelerde Kullanılır:</strong> Rejeneratif frenleme/enerji geri kazanımı, RTC/yedek besleme, darbe güçleri ve hibrit enerji sistemlerinde.</p>
+                                    </div>
+                                    <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1">
+                                        <div class="font-bold text-navy-950">Mikalı Kondansatör</div>
+                                        <p class="text-slate-700"><strong>Tanımı:</strong> Dielektrik olarak doğal veya gümüşlü mika yapraklar kullanan, yüksek kararlılıklı ve düşük kayıplı kondansatör türüdür.</p>
+                                        <p class="text-slate-700"><strong>Ne İşe Yarar:</strong> Sıcaklık ve zamana karşı çok kararlı kapasitans ve yüksek kalite faktörü (Q) sağlar.</p>
+                                        <p class="text-slate-600"><strong>Nerelerde Kullanılır:</strong> RF/verici-alıcı filtreleri, rezonans devreleri, hassas zamanlama ve ölçüm cihazlarında.</p>
+                                    </div>
+                                    <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1">
+                                        <div class="font-bold text-navy-950">Vakum Kondansatör</div>
+                                        <p class="text-slate-700"><strong>Tanımı:</strong> Dielektrik ortam olarak yüksek vakum kullanan, yüksek gerilim ve yüksek frekanslara dayanıklı kondansatör türüdür.</p>
+                                        <p class="text-slate-700"><strong>Ne İşe Yarar:</strong> Ark/atlama riskini azaltarak yüksek gerilimlerde düşük kayıpla kapasitans sağlar.</p>
+                                        <p class="text-slate-600"><strong>Nerelerde Kullanılır:</strong> Yüksek güçlü RF vericiler, anten kuplörleri, yayın/endüstriyel RF ve yüksek gerilim devrelerinde.</p>
+                                    </div>
+                                    <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1">
+                                        <div class="font-bold text-navy-950">Elektrolüminesans</div>
+                                        <p class="text-slate-700"><strong>Tanımı:</strong> Elektrik alanı veya akımı altında malzemenin ışık yayması ilkesiyle çalışan ışıma/gösterge yapısıdır.</p>
+                                        <p class="text-slate-700"><strong>Ne İşe Yarar:</strong> Elektriksel uyarımla ince, düz ve homojen ışık veya gösterge üretir.</p>
+                                        <p class="text-slate-600"><strong>Nerelerde Kullanılır:</strong> Gösterge panelleri, arka aydınlatma tabakaları ve özel aydınlatma uygulamalarında.</p>
+                                    </div>
+                                    <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1">
+                                        <div class="font-bold text-navy-950">Varaktör</div>
+                                        <p class="text-slate-700"><strong>Tanımı:</strong> Uygulanan ters gerilime göre kapasitansı değişen gerilim kontrollü kapasitans/diyot elemanıdır.</p>
+                                        <p class="text-slate-700"><strong>Ne İşe Yarar:</strong> DC kontrol gerilimiyle devrenin kapasitansını değiştirerek frekans veya akort ayarı yapar.</p>
+                                        <p class="text-slate-600"><strong>Nerelerde Kullanılır:</strong> FM verici/alıcılar, VCO devreleri, frekans modülasyonu ve tuner sistemlerinde.</p>
+                                    </div>
+                                    <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1">
+                                        <div class="font-bold text-navy-950">Anahtarlı Kapasite</div>
+                                        <p class="text-slate-700"><strong>Tanımı:</strong> Kapasitör ve anahtarların belirli bir saat frekansıyla açılıp kapatılmasıyla çalışan devre tekniği/yapısıdır.</p>
+                                        <p class="text-slate-700"><strong>Ne İşe Yarar:</strong> Saat frekansı ve kapasitans oranına bağlı olarak hassas eşdeğer direnç, filtre veya gerilim dönüşümü sağlar.</p>
+                                        <p class="text-slate-600"><strong>Nerelerde Kullanılır:</strong> Aktif/analog filtre entegreleri, ADC/DAC devreleri ve karışık sinyalli tümleşik devrelerde.</p>
+                                    </div>
+                                    <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1 md:col-span-2">
+                                        <div class="font-bold text-navy-950">Kristal Osilatör</div>
+                                        <p class="text-slate-700"><strong>Tanımı:</strong> Piezoelektrik kuvars kristalin mekanik rezonansından yararlanarak çok kararlı frekans üreten osilatör elemanı/devresidir.</p>
+                                        <p class="text-slate-700"><strong>Ne İşe Yarar:</strong> Devrelere hassas ve kararlı saat (clock) veya referans frekansı sağlar.</p>
+                                        <p class="text-slate-600"><strong>Nerelerde Kullanılır:</strong> Mikrodenetleyiciler, işlemciler, saat/zamanlama devreleri, haberleşme ve ölçüm cihazlarında.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ELEMANLAR -->
+                        <div class="space-y-3">
+                            <h4 class="font-mono text-xs uppercase tracking-widest text-navy-800 font-bold px-1">Elemanlar</h4>
+                            <div class="bg-white rounded-xl border border-slate-300 p-5 space-y-4 shadow-sm text-xs">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                                    <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1">
+                                        <div class="font-bold text-navy-950">Ampermetre</div>
+                                        <p class="text-slate-700"><strong>Tanımı:</strong> Bir elektrik devresinden geçen elektrik akımının şiddetini ölçen, devreye seri bağlanan alettir.</p>
+                                        <p class="text-slate-700"><strong>Ne İşe Yarar:</strong> Devredeki akım değerini (A, mA vb.) ölçerek akım takibi ve test imkanı verir.</p>
+                                        <p class="text-slate-600"><strong>Nerelerde Kullanılır:</strong> Laboratuvar devreleri, güç kaynakları, elektrik panoları ve arıza/test ölçümlerinde.</p>
+                                    </div>
+                                    <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1">
+                                        <div class="font-bold text-navy-950">Voltmetre</div>
+                                        <p class="text-slate-700"><strong>Tanımı:</strong> Devrenin herhangi iki noktası arasındaki potansiyel farkını (gerilimi) ölçmek için kullanılan, ölçülecek iki nokta arasına paralel bağlanan araçtır.</p>
+                                        <p class="text-slate-700"><strong>Ne İşe Yarar:</strong> Kaynak, eleman veya hat üzerindeki gerilim değerini ölçer.</p>
+                                        <p class="text-slate-600"><strong>Nerelerde Kullanılır:</strong> Güç/besleme hatları, panolar, batarya/devre testleri ve laboratuvar ölçümlerinde.</p>
+                                    </div>
+                                    <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1">
+                                        <div class="font-bold text-navy-950">Multimetre</div>
+                                        <p class="text-slate-700"><strong>Tanımı:</strong> Akım, voltaj (gerilim) ve direnç değerlerini (ve çoğu modelde ek testleri) ölçmeyi sağlayan, avometre de denilen alettir.</p>
+                                        <p class="text-slate-700"><strong>Ne İşe Yarar:</strong> Devrelerde gerilim, akım, direnç ve süreklilik/eleman kontrolü yaparak ölçüm ve arıza tespiti sağlar.</p>
+                                        <p class="text-slate-600"><strong>Nerelerde Kullanılır:</strong> Elektronik tamir/prototipleme, elektrik tesisatı, laboratuvar ve saha bakım çalışmalarında.</p>
+                                    </div>
+                                    <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1">
+                                        <div class="font-bold text-navy-950">Üreteç</div>
+                                        <p class="text-slate-700"><strong>Tanımı:</strong> Elektrikli devrede kullanılan pil, akümülatör, batarya veya güç kaynağı gibi elektrik kaynaklarıdır.</p>
+                                        <p class="text-slate-700"><strong>Ne İşe Yarar:</strong> Devreye potansiyel fark ve elektrik enerjisi sağlayarak akım dolaşımını başlatır/sürdürür.</p>
+                                        <p class="text-slate-600"><strong>Nerelerde Kullanılır:</strong> Taşınabilir cihazlar, test düzenekleri, araç/yedek sistemler ve tüm elektrik/elektronik devrelerde.</p>
+                                    </div>
+                                    <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1">
+                                        <div class="font-bold text-navy-950">Direnç</div>
+                                        <p class="text-slate-700"><strong>Tanımı:</strong> Elektrik akımının akışına direnç gösteren, bu esnada Ohm kanununa göre uçları arasında gerilim düşümüne sebep olan devre elemanıdır.</p>
+                                        <p class="text-slate-700"><strong>Ne İşe Yarar:</strong> Akımı sınırlar, gerilimi düşürür/böler ve devre elemanlarını aşırı akımdan korur.</p>
+                                        <p class="text-slate-600"><strong>Nerelerde Kullanılır:</strong> Elektronik kartlar, LED/sensör devreleri, güç/ölçüm devreleri ve genel elektrik uygulamalarında.</p>
+                                    </div>
+                                    <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1">
+                                        <div class="font-bold text-navy-950">Anahtar</div>
+                                        <p class="text-slate-700"><strong>Tanımı:</strong> Devreden geçen akımın kesilmesini veya açılmasını sağlayan kontrol/bağlantı elemanıdır.</p>
+                                        <p class="text-slate-700"><strong>Ne İşe Yarar:</strong> İletken yolu açıp kapatarak devreyi çalıştırır veya enerjisini keser.</p>
+                                        <p class="text-slate-600"><strong>Nerelerde Kullanılır:</strong> Aydınlatma, cihaz güç düğmeleri, kontrol panelleri, buton/mod seçimleri ve güvenlik kesicilerinde.</p>
+                                    </div>
+                                    <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1">
+                                        <div class="font-bold text-navy-950">Batarya (Pil)</div>
+                                        <p class="text-slate-700"><strong>Tanımı:</strong> Kimyasal enerjiyi elektrik enerjisine çevirerek devreye enerji sağlayan birimdir.</p>
+                                        <p class="text-slate-700"><strong>Ne İşe Yarar:</strong> Taşınabilir veya kesintisiz çalışma gereken devrelere DC elektrik enerjisi sağlar.</p>
+                                        <p class="text-slate-600"><strong>Nerelerde Kullanılır:</strong> Cep telefonları, dizüstü bilgisayarlar, sensörler, kumandalar, oyuncaklar ve yedek sistemlerde.</p>
+                                    </div>
+                                    <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1">
+                                        <div class="font-bold text-navy-950">Bağlantı Kablosu</div>
+                                        <p class="text-slate-700"><strong>Tanımı:</strong> Devredeki elemanlar arasındaki bağlantıyı sağlayan, bakır, demir, gümüş veya altın gibi iletken madenlerden yapılan tel/kablodur.</p>
+                                        <p class="text-slate-700"><strong>Ne İşe Yarar:</strong> Elektrik akımını ve sinyalleri devre elemanları veya noktalar arasında düşük kayıpla iletir.</p>
+                                        <p class="text-slate-600"><strong>Nerelerde Kullanılır:</strong> Breadboard/prototip bağlantıları, pano tesisatları, cihaz içi kablolama ve güç/sinyal hatlarında.</p>
+                                    </div>
+                                </div>
+                                <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1">
+                                    <div class="font-bold text-navy-950">Karşılıklılık Teoremi</div>
+                                    <p class="text-slate-700"><strong>Tanımı:</strong> Doğrusal, pasif ve iki yönlü bir devrede bir koldaki gerilim kaynağının başka bir kolda oluşturduğu akımın, kaynak ile akım ölçüm noktalarının yerleri değiştirildiğinde de aynı kalmasını ifade eden devre teoremidir.</p>
+                                    <p class="text-slate-700"><strong>Ne İşe Yarar:</strong> Doğrusal pasif ağların analizini basitleştirir ve kaynak/ölçüm yerinin değişiminde akım simetrisini gösterir.</p>
+                                    <p class="text-slate-600"><strong>Nerelerde Kullanılır:</strong> Devre analizi problemleri, haberleşme/pasif ağ modellemeleri ve anten/hat simetri incelemelerinde.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- YARI İLETKENLİ ELEKTRONİK DEVRE ELEMANLARI -->
+                        <div class="space-y-3">
+                            <h4 class="font-mono text-xs uppercase tracking-widest text-navy-800 font-bold px-1">Yarı İletkenli Elektronik Devre Elemanları</h4>
+                            <div class="bg-white rounded-xl border border-slate-300 p-5 space-y-4 shadow-sm text-xs">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                                    <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1">
+                                        <div class="font-bold text-navy-950">Diyot</div>
+                                        <p class="text-slate-700"><strong>Tanımı:</strong> Elektrik akımını tek yönde geçiren, ters yönde engelleyen iki uçlu yarı iletken elemandır.</p>
+                                        <p class="text-slate-700"><strong>Ne İşe Yarar:</strong> Akımı doğrultma, ters polarite koruması ve sinyali tek yönlü yönlendirme sağlar.</p>
+                                        <p class="text-slate-600"><strong>Nerelerde Kullanılır:</strong> Güç kaynakları, adaptörler, koruma devreleri ve sinyal doğrultma katlarında.</p>
+                                    </div>
+                                    <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1">
+                                        <div class="font-bold text-navy-950">Zener Diyot</div>
+                                        <p class="text-slate-700"><strong>Tanımı:</strong> Ters kutuplama altında belirli bir kırılma geriliminde kararlı çalışabilen özel yarı iletken diyottur.</p>
+                                        <p class="text-slate-700"><strong>Ne İşe Yarar:</strong> Gerilimi sabit tutar (regülasyon) ve referans/koruma gerilimi oluşturur.</p>
+                                        <p class="text-slate-600"><strong>Nerelerde Kullanılır:</strong> Gerilim düzenleme devreleri, referans hatları ve aşırı voltaj koruma devrelerinde.</p>
+                                    </div>
+                                    <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1">
+                                        <div class="font-bold text-navy-950">Tünel Diyot</div>
+                                        <p class="text-slate-700"><strong>Tanımı:</strong> Kuantum tünelleme etkisiyle belirli bir bölgede negatif direnç gösterebilen yüksek hızlı yarı iletken diyottur.</p>
+                                        <p class="text-slate-700"><strong>Ne İşe Yarar:</strong> Çok yüksek frekanslarda salınım (osilasyon), anahtarlama ve yükseltme yapar.</p>
+                                        <p class="text-slate-600"><strong>Nerelerde Kullanılır:</strong> Yüksek frekans osilatörleri, mikrodalga devreleri ve hızlı anahtarlama uygulamalarında.</p>
+                                    </div>
+                                    <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1">
+                                        <div class="font-bold text-navy-950">Varikap Diyot</div>
+                                        <p class="text-slate-700"><strong>Tanımı:</strong> Ters polarmalı gerilim arttıkça birleşim kapasitansı değişen gerilim kontrollü kapasitans diyodudur.</p>
+                                        <p class="text-slate-700"><strong>Ne İşe Yarar:</strong> Uygulanan DC gerilimle devrenin rezonans veya tuning frekansını ayarlar.</p>
+                                        <p class="text-slate-600"><strong>Nerelerde Kullanılır:</strong> FM verici/alıcılar, gerilim kontrollü osilatörler (VCO) ve frekans ayar devrelerinde.</p>
+                                    </div>
+                                    <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1">
+                                        <div class="font-bold text-navy-950">Şotki (Schottky) Diyot</div>
+                                        <p class="text-slate-700"><strong>Tanımı:</strong> Metal-yarı iletken eklemi kullanan, düşük ileri gerilim düşümlü ve çok hızlı anahtarlama yapan diyottur.</p>
+                                        <p class="text-slate-700"><strong>Ne İşe Yarar:</strong> Hızlı anahtarlama ve düşük gerilim kaybıyla verimli doğrultma ve koruma sağlar.</p>
+                                        <p class="text-slate-600"><strong>Nerelerde Kullanılır:</strong> Anahtarlamalı güç kaynakları, RF devreleri ve ters akım/koruma hatlarında.</p>
+                                    </div>
+                                    <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1">
+                                        <div class="font-bold text-navy-950">LED</div>
+                                        <p class="text-slate-700"><strong>Tanımı:</strong> İleri yönde akım geçirildiğinde ışık yayan yarı iletken diyottur.</p>
+                                        <p class="text-slate-700"><strong>Ne İşe Yarar:</strong> Elektrik enerjisini ışığa dönüştürerek aydınlatma veya gösterge sağlar.</p>
+                                        <p class="text-slate-600"><strong>Nerelerde Kullanılır:</strong> Durum göstergeleri, aydınlatma lambaları, ekran arka aydınlatmaları ve panolarda.</p>
+                                    </div>
+                                    <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1">
+                                        <div class="font-bold text-navy-950">İnfraruj LED</div>
+                                        <p class="text-slate-700"><strong>Tanımı:</strong> İnsan gözünün göremediği kızılötesi (IR) dalga boyunda ışık yayan yarı iletken LED türüdür.</p>
+                                        <p class="text-slate-700"><strong>Ne İşe Yarar:</strong> Kızılötesi ışık sinyali veya aydınlatması üretir.</p>
+                                        <p class="text-slate-600"><strong>Nerelerde Kullanılır:</strong> Uzaktan kumandalar, kızılötesi sensörler, engel/çizgi algılama ve gece görüş aydınlatmalarında.</p>
+                                    </div>
+                                    <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1">
+                                        <div class="font-bold text-navy-950">Fotodiyot</div>
+                                        <p class="text-slate-700"><strong>Tanımı:</strong> Üzerine düşen ışığı elektrik akımına veya gerilime çeviren yarı iletken diyottur.</p>
+                                        <p class="text-slate-700"><strong>Ne İşe Yarar:</strong> Optik sinyalleri ve ışık şiddetini elektriksel sinyale dönüştürür.</p>
+                                        <p class="text-slate-600"><strong>Nerelerde Kullanılır:</strong> Optik alıcılar, ışık sensörleri, kızılötesi algılayıcılar ve ölçüm cihazlarında.</p>
+                                    </div>
+                                    <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1">
+                                        <div class="font-bold text-navy-950">Optokuplörler</div>
+                                        <p class="text-slate-700"><strong>Tanımı:</strong> İçinde ışık kaynağı (genellikle LED) ve ışık alıcısı bulunan, iki devre arasında optik yolla yalıtımlı sinyal aktarımı sağlayan yarı iletken elemandır.</p>
+                                        <p class="text-slate-700"><strong>Ne İşe Yarar:</strong> Farklı gerilim veya gürültü seviyelerine sahip devreleri elektriksel olarak ayırıp (izole edip) güvenli sinyal taşır.</p>
+                                        <p class="text-slate-600"><strong>Nerelerde Kullanılır:</strong> Güç kaynakları, mikrodenetleyici/PLC giriş-çıkışları, endüstriyel kontrol ve haberleşme hatlarında.</p>
+                                    </div>
+                                    <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1">
+                                        <div class="font-bold text-navy-950">Transistör</div>
+                                        <p class="text-slate-700"><strong>Tanımı:</strong> Giriş sinyaliyle çıkış akımını kontrol edebilen üç uçlu yarı iletken devre elemanıdır.</p>
+                                        <p class="text-slate-700"><strong>Ne İşe Yarar:</strong> Sinyalleri yükseltir veya elektronik anahtarlama görevi yapar.</p>
+                                        <p class="text-slate-600"><strong>Nerelerde Kullanılır:</strong> Yükselteçler, sürücü devreleri, anahtarlama katları ve elektronik cihazlarda.</p>
+                                    </div>
+                                    <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1">
+                                        <div class="font-bold text-navy-950">Triyak</div>
+                                        <p class="text-slate-700"><strong>Tanımı:</strong> Kapı (gate) tetiklemesiyle her iki yönde akım geçirebilen çift yönlü yarı iletken anahtarlama elemanıdır.</p>
+                                        <p class="text-slate-700"><strong>Ne İşe Yarar:</strong> Alternatif akım (AC) yüklerinin gücünü veya anahtarlamasını iki yönde kontrol eder.</p>
+                                        <p class="text-slate-600"><strong>Nerelerde Kullanılır:</strong> Işık dimmerleri, fan/ısıtıcı hız/güç kontrolü ve AC anahtarlama devrelerinde.</p>
+                                    </div>
+                                    <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1">
+                                        <div class="font-bold text-navy-950">Kondansatör</div>
+                                        <p class="text-slate-700"><strong>Tanımı:</strong> Elektrik yükünü elektrik alanda depolayan iki iletken ve aralarındaki dielektrikten oluşan elemandır.</p>
+                                        <p class="text-slate-700"><strong>Ne İşe Yarar:</strong> Enerji depolar, filtreleme, kuplaj, zamanlama ve rezonans işlevleri görür.</p>
+                                        <p class="text-slate-600"><strong>Nerelerde Kullanılır:</strong> Güç kaynakları, filtreler, zamanlayıcılar ve elektronik devrelerde.</p>
+                                    </div>
+                                    <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1">
+                                        <div class="font-bold text-navy-950">Diyak</div>
+                                        <p class="text-slate-700"><strong>Tanımı:</strong> Kırılma gerilimi aşıldığında her iki yönde iletime geçen iki uçlu çift yönlü tetikleme diyodudur.</p>
+                                        <p class="text-slate-700"><strong>Ne İşe Yarar:</strong> Tetikleme darbesi üreterek genellikle tristör veya triyakı iletime geçirir.</p>
+                                        <p class="text-slate-600"><strong>Nerelerde Kullanılır:</strong> Triyaklı dimmer devreleri ve AC faz kontrol devrelerinde.</p>
+                                    </div>
+                                    <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1">
+                                        <div class="font-bold text-navy-950">Mosfet</div>
+                                        <p class="text-slate-700"><strong>Tanımı:</strong> Kapı (Gate) gerilimiyle kanal iletkenliği kontrol edilen alan etkili yarı iletken transistördür.</p>
+                                        <p class="text-slate-700"><strong>Ne İşe Yarar:</strong> Hızlı anahtarlama, güç kontrolü ve sinyal yükseltme/anahtarlama yapar.</p>
+                                        <p class="text-slate-600"><strong>Nerelerde Kullanılır:</strong> Güç kaynakları, motor sürücüler, invertörler ve entegre devrelerde.</p>
+                                    </div>
+                                    <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1">
+                                        <div class="font-bold text-navy-950">Tristör</div>
+                                        <p class="text-slate-700"><strong>Tanımı:</strong> Kapı sinyaliyle tetiklendikten sonra akım sıfıra inene kadar iletimde kalan yarı iletken güç anahtarıdır.</p>
+                                        <p class="text-slate-700"><strong>Ne İşe Yarar:</strong> Yüksek akım ve gerilimlerde anahtarlama ve faz kontrollü güç ayarı yapar.</p>
+                                        <p class="text-slate-600"><strong>Nerelerde Kullanılır:</strong> Güç kontrol devreleri, doğrultucular, motor hız kontrolü ve koruma devrelerinde.</p>
+                                    </div>
+                                    <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1">
+                                        <div class="font-bold text-navy-950">JFET</div>
+                                        <p class="text-slate-700"><strong>Tanımı:</strong> Ters polarmalı PN kapı gerilimiyle kanal akımı kontrol edilen birleşik alan etkili transistördür.</p>
+                                        <p class="text-slate-700"><strong>Ne İşe Yarar:</strong> Yüksek giriş empedansı ve düşük gürültüyle gerilim kontrollü akım/sinyal kontrolü sağlar.</p>
+                                        <p class="text-slate-600"><strong>Nerelerde Kullanılır:</strong> Ses/ön yükselteçler, düşük gürültülü giriş katları ve analog anahtarlarda.</p>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </section>
@@ -1970,6 +2335,35 @@
             }
         }
 
+        function resetComponentViews() {
+            const cardsView = document.getElementById('devreElemanlariSecim');
+            const aktifView = document.getElementById('aktifDevreElemanlari');
+            const pasifView = document.getElementById('pasifDevreElemanlari');
+            if (cardsView) cardsView.classList.remove('hidden');
+            if (aktifView) aktifView.classList.add('hidden');
+            if (pasifView) pasifView.classList.add('hidden');
+        }
+
+        function openComponentSubView(type) {
+            const cardsView = document.getElementById('devreElemanlariSecim');
+            const aktifView = document.getElementById('aktifDevreElemanlari');
+            const pasifView = document.getElementById('pasifDevreElemanlari');
+            if (cardsView) cardsView.classList.add('hidden');
+            if (type === 'aktif') {
+                if (aktifView) aktifView.classList.remove('hidden');
+                if (pasifView) pasifView.classList.add('hidden');
+            } else if (type === 'pasif') {
+                if (pasifView) pasifView.classList.remove('hidden');
+                if (aktifView) aktifView.classList.add('hidden');
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function backToComponentCards() {
+            resetComponentViews();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
         function showHome() {
             currentTopicIndex = -1;
             document.getElementById('homeView').classList.remove('hidden');
@@ -1990,6 +2384,10 @@
             document.querySelectorAll('.topic-page').forEach(page => page.classList.add('hidden'));
             const targetPage = document.getElementById('page-' + secId);
             if (targetPage) targetPage.classList.remove('hidden');
+
+            if (secId === 'sec-6') {
+                resetComponentViews();
+            }
 
             document.getElementById('prevTopicBtn').disabled = currentTopicIndex <= 0;
             document.getElementById('prevTopicBtn').style.opacity = currentTopicIndex <= 0 ? '0.4' : '1';
