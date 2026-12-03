@@ -2239,7 +2239,66 @@
                     </div>
 
                 </div>
+<!-- Calculator 4: Direnç Renk Kodu -->
+<div class="bg-white rounded-xl border border-slate-300 p-6 space-y-4 flex flex-col justify-between shadow-sm">
+    <div class="space-y-3">
+        <div class="flex items-center justify-between">
+            <h3 class="font-bold text-xs uppercase tracking-widest text-navy-800 font-mono">
+                Direnç Renk Kodu
+            </h3>
+            <select id="resBandMode" onchange="toggleResBands(); calcResistor();" class="bg-slate-50 border border-slate-300 rounded-md px-2 py-1 text-[11px] font-mono text-navy-950 focus:outline-none focus:border-navy-700">
+                <option value="4">4 Bant</option>
+                <option value="5">5 Bant</option>
+            </select>
+        </div>
 
+        <!-- Canlı Direnç Görseli -->
+        <div class="flex items-center justify-center py-3 bg-slate-50 rounded-lg border border-slate-200">
+            <div class="flex items-center">
+                <div class="w-5 h-1.5 bg-slate-400 rounded-l"></div>
+                <div class="h-7 px-3 bg-amber-100 border border-amber-300 rounded-md flex items-center space-x-2 shadow-inner">
+                    <span id="visBand1" class="w-2.5 h-7 inline-block bg-amber-900"></span>
+                    <span id="visBand2" class="w-2.5 h-7 inline-block bg-black"></span>
+                    <span id="visBand3" class="w-2.5 h-7 inline-block bg-red-600 hidden"></span>
+                    <span id="visBandMult" class="w-2.5 h-7 inline-block bg-red-600"></span>
+                    <span id="visBandTol" class="w-2.5 h-7 inline-block bg-amber-500 ml-1"></span>
+                </div>
+                <div class="w-5 h-1.5 bg-slate-400 rounded-r"></div>
+            </div>
+        </div>
+
+        <!-- Renk Seçimleri -->
+        <div class="grid grid-cols-2 gap-2 text-[11px] font-mono">
+            <div>
+                <label class="text-slate-700 font-semibold block mb-1">1. Bant</label>
+                <select id="resB1" onchange="calcResistor()" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-1.5 text-navy-950"></select>
+            </div>
+            <div>
+                <label class="text-slate-700 font-semibold block mb-1">2. Bant</label>
+                <select id="resB2" onchange="calcResistor()" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-1.5 text-navy-950"></select>
+            </div>
+            <div id="resB3Wrap" class="hidden">
+                <label class="text-slate-700 font-semibold block mb-1">3. Bant</label>
+                <select id="resB3" onchange="calcResistor()" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-1.5 text-navy-950"></select>
+            </div>
+            <div>
+                <label class="text-slate-700 font-semibold block mb-1">Çarpan</label>
+                <select id="resMult" onchange="calcResistor()" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-1.5 text-navy-950"></select>
+            </div>
+            <div class="col-span-2">
+                <label class="text-slate-700 font-semibold block mb-1">Tolerans</label>
+                <select id="resTol" onchange="calcResistor()" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-1.5 text-navy-950"></select>
+            </div>
+        </div>
+    </div>
+
+    <div class="pt-3 border-t border-slate-200 font-mono text-center">
+        <div class="p-3 rounded-lg bg-navy-900 text-white">
+            <span class="text-[10px] text-slate-300 block">Direnç Değeri</span>
+            <strong id="outResVal" class="text-white text-sm">1.00 kΩ ±5%</strong>
+        </div>
+    </div>
+</div>
                 <!-- OSİLOSKOP SİMÜLATÖRÜ -->
                 <div id="scopeSection" class="p-6 rounded-2xl bg-navy-950 border border-navy-800 text-white space-y-4 shadow-xl">
                     <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-navy-800 pb-4">
@@ -2566,5 +2625,93 @@
             drawScope();
         };
     </script>
+    const resColors = {
+    black:  { tr: 'Siyah',     val: 0, mult: 1,            tol: null,    css: 'bg-black' },
+    brown:  { tr: 'Kahverengi',val: 1, mult: 10,           tol: '±1%',   css: 'bg-amber-900' },
+    red:    { tr: 'Kırmızı',   val: 2, mult: 100,          tol: '±2%',   css: 'bg-red-600' },
+    orange: { tr: 'Turuncu',   val: 3, mult: 1000,         tol: null,    css: 'bg-orange-500' },
+    yellow: { tr: 'Sarı',      val: 4, mult: 10000,        tol: null,    css: 'bg-yellow-400' },
+    green:  { tr: 'Yeşil',     val: 5, mult: 100000,       tol: '±0.5%', css: 'bg-green-600' },
+    blue:   { tr: 'Mavi',      val: 6, mult: 1000000,      tol: '±0.25%',css: 'bg-blue-600' },
+    violet: { tr: 'Mor',       val: 7, mult: 10000000,     tol: '±0.1%', css: 'bg-purple-600' },
+    grey:   { tr: 'Gri',       val: 8, mult: 100000000,    tol: '±0.05%',css: 'bg-slate-500' },
+    white:  { tr: 'Beyaz',     val: 9, mult: 1000000000,   tol: null,    css: 'bg-white border border-slate-300' },
+    gold:   { tr: 'Altın',     val: null, mult: 0.1,       tol: '±5%',   css: 'bg-amber-400' },
+    silver: { tr: 'Gümüş',     val: null, mult: 0.01,      tol: '±10%',  css: 'bg-slate-300' }
+};
+
+function populateResistorSelects() {
+    const b1 = document.getElementById('resB1');
+    const b2 = document.getElementById('resB2');
+    const b3 = document.getElementById('resB3');
+    const mult = document.getElementById('resMult');
+    const tol = document.getElementById('resTol');
+    if (!b1 || !b2 || !b3 || !mult || !tol) return;
+
+    Object.entries(resColors).forEach(([key, info]) => {
+        if (info.val !== null) {
+            b1.add(new Option(`${info.tr} (${info.val})`, key));
+            b2.add(new Option(`${info.tr} (${info.val})`, key));
+            b3.add(new Option(`${info.tr} (${info.val})`, key));
+        }
+        const multLabel = info.mult >= 1000000 ? `${info.mult / 1000000}M` : info.mult >= 1000 ? `${info.mult / 1000}k` : `x${info.mult}`;
+        mult.add(new Option(`${info.tr} (${multLabel})`, key));
+        if (info.tol) {
+            tol.add(new Option(`${info.tr} (${info.tol})`, key));
+        }
+    });
+
+    b1.value = 'brown';
+    b2.value = 'black';
+    b3.value = 'black';
+    mult.value = 'red';
+    tol.value = 'gold';
+}
+
+function toggleResBands() {
+    const mode = document.getElementById('resBandMode').value;
+    const b3Wrap = document.getElementById('resB3Wrap');
+    const visB3 = document.getElementById('visBand3');
+    const isFive = mode === '5';
+    b3Wrap.classList.toggle('hidden', !isFive);
+    visB3.classList.toggle('hidden', !isFive);
+}
+
+function formatOhms(ohms) {
+    if (ohms >= 1e6) return `${(ohms / 1e6).toFixed(2).replace(/\.00$/, '')} MΩ`;
+    if (ohms >= 1e3) return `${(ohms / 1e3).toFixed(2).replace(/\.00$/, '')} kΩ`;
+    return `${Number(ohms.toFixed(2))} Ω`;
+}
+
+function setBandColor(el, key) {
+    const info = resColors[key];
+    if (!el || !info) return;
+    el.className = `w-2.5 h-7 inline-block ${info.css}`;
+}
+
+function calcResistor() {
+    const mode = document.getElementById('resBandMode')?.value || '4';
+    const k1 = document.getElementById('resB1')?.value || 'brown';
+    const k2 = document.getElementById('resB2')?.value || 'black';
+    const k3 = document.getElementById('resB3')?.value || 'black';
+    const kMult = document.getElementById('resMult')?.value || 'red';
+    const kTol = document.getElementById('resTol')?.value || 'gold';
+
+    setBandColor(document.getElementById('visBand1'), k1);
+    setBandColor(document.getElementById('visBand2'), k2);
+    setBandColor(document.getElementById('visBand3'), k3);
+    setBandColor(document.getElementById('visBandMult'), kMult);
+    setBandColor(document.getElementById('visBandTol'), kTol);
+
+    const v1 = resColors[k1].val;
+    const v2 = resColors[k2].val;
+    const v3 = resColors[k3].val;
+    const base = mode === '5' ? (v1 * 100 + v2 * 10 + v3) : (v1 * 10 + v2);
+    const totalOhms = base * resColors[kMult].mult;
+    const tolStr = resColors[kTol].tol || '±5%';
+
+    const out = document.getElementById('outResVal');
+    if (out) out.textContent = `${formatOhms(totalOhms)} ${tolStr}`;
+}
 </body>
 </html>
