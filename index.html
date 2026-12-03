@@ -3316,26 +3316,349 @@
             return copy;
         }
 
-        function buildQuizQuestions(count, difficulty) {
-            let pool = [];
-            if (difficulty === 'baslangic') {
-                const easy = shuffleArray(questionBank.filter(item => item.level === 'baslangic'));
-                const rest = shuffleArray(questionBank.filter(item => item.level !== 'baslangic'));
-                pool = easy.concat(rest);
-            } else {
-                pool = shuffleArray(questionBank);
+        const resDigitColors = [
+            { digit: 0, name: 'Siyah' },
+            { digit: 1, name: 'Kahverengi' },
+            { digit: 2, name: 'Kırmızı' },
+            { digit: 3, name: 'Turuncu' },
+            { digit: 4, name: 'Sarı' },
+            { digit: 5, name: 'Yeşil' },
+            { digit: 6, name: 'Mavi' },
+            { digit: 7, name: 'Mor' },
+            { digit: 8, name: 'Gri' },
+            { digit: 9, name: 'Beyaz' }
+        ];
+
+        const resMultOptions = [
+            { mult: 1, name: 'Siyah', label: '×1 Ω' },
+            { mult: 10, name: 'Kahverengi', label: '×10 Ω' },
+            { mult: 100, name: 'Kırmızı', label: '×100 Ω' },
+            { mult: 1000, name: 'Turuncu', label: '×1 kΩ' },
+            { mult: 10000, name: 'Sarı', label: '×10 kΩ' },
+            { mult: 100000, name: 'Yeşil', label: '×100 kΩ' },
+            { mult: 1000000, name: 'Mavi', label: '×1 MΩ' },
+            { mult: 0.1, name: 'Altın', label: '×0.1 Ω' }
+        ];
+
+        const resTolOptions = [
+            { tol: 1, name: 'Kahverengi' },
+            { tol: 2, name: 'Kırmızı' },
+            { tol: 5, name: 'Altın' },
+            { tol: 10, name: 'Gümüş' }
+        ];
+
+        function pickRandom(arr) {
+            return arr[Math.floor(Math.random() * arr.length)];
+        }
+
+        function formatResistorOhm(val) {
+            if (val >= 1000000) return (val / 1000000).toFixed(2).replace(/\.?0+$/, '') + ' MΩ';
+            if (val >= 1000) return (val / 1000).toFixed(2).replace(/\.?0+$/, '') + ' kΩ';
+            return Number(val.toFixed(2)) + ' Ω';
+        }
+
+        function makeDistractors(correctStr, candidates) {
+            const set = new Set([correctStr]);
+            const distractors = [];
+            for (const cand of shuffleArray(candidates)) {
+                if (!set.has(cand)) {
+                    set.add(cand);
+                    distractors.push(cand);
+                }
+                if (distractors.length === 3) break;
+            }
+            let fallbackIdx = 1;
+            while (distractors.length < 3) {
+                const fb = `${correctStr} (${fallbackIdx++})`;
+                if (!set.has(fb)) {
+                    set.add(fb);
+                    distractors.push(fb);
+                }
+            }
+            return distractors;
+        }
+
+        function buildFourOptions(correctText, wrongTexts) {
+            const combined = shuffleArray([
+                { text: correctText, isCorrect: true },
+                ...wrongTexts.slice(0, 3).map(t => ({ text: t, isCorrect: false }))
+            ]);
+            return {
+                options: combined.map(o => o.text),
+                correct: combined.findIndex(o => o.isCorrect)
+            };
+        }
+
+        function generateResistorQuestions() {
+            const generated = [];
+
+            // 1. 4 bantlı dirençten değer bulma (Başlangıç)
+            for (let k = 0; k < 3; k++) {
+                const b1 = resDigitColors[1 + ((k * 3 + Math.floor(Math.random() * 5)) % 9)];
+                const b2 = pickRandom(resDigitColors);
+                const m = resMultOptions[(k + Math.floor(Math.random() * 4)) % 5];
+                const t = pickRandom(resTolOptions);
+                const ohm = (b1.digit * 10 + b2.digit) * m.mult;
+                const correctAns = `${formatResistorOhm(ohm)} ±${t.tol}%`;
+
+                const alt1 = `${formatResistorOhm(ohm * 10)} ±${t.tol}%`;
+                const alt2 = `${formatResistorOhm(ohm / 10)} ±${t.tol}%`;
+                const alt3 = `${formatResistorOhm(((b2.digit * 10 + b1.digit) * m.mult) || 100)} ±${t.tol}%`;
+                const alt4 = `${formatResistorOhm(ohm)} ±${t.tol === 5 ? 1 : 5}%`;
+
+                const built = buildFourOptions(correctAns, makeDistractors(correctAns, [alt1, alt2, alt3, alt4]));
+                generated.push({
+                    level: 'baslangic',
+                    topicId: 'sec-6',
+                    q: `4 bantlı bir direncin renkleri sırasıyla ${b1.name} - ${b2.name} - ${m.name} (çarpan) - ${t.name} (tolerans) ise değeri nedir?`,
+                    options: built.options,
+                    correct: built.correct
+                });
             }
 
-            const selected = [];
-            while (selected.length < count && pool.length > 0) {
-                for (let i = 0; i < pool.length && selected.length < count; i++) {
-                    selected.push(pool[i]);
-                }
-                if (selected.length < count) {
-                    pool = shuffleArray(questionBank);
+            // 2. Direnç değerinden 4 bant rengini bulma (Normal)
+            {
+                const b1 = resDigitColors[2]; // Kırmızı (2)
+                const b2 = resDigitColors[7]; // Mor (7)
+                const m = resMultOptions[3];  // Turuncu (x1k -> 27 kOhm)
+                const t = resTolOptions[2];   // Altin (+/-5%)
+                const correctAns = `${b1.name} - ${b2.name} - ${m.name} - ${t.name}`;
+                const built = buildFourOptions(correctAns, [
+                    `Kırmızı - Mor - Kırmızı - ${t.name}`,
+                    `Turuncu - Mor - Turuncu - ${t.name}`,
+                    `Kahverengi - Mor - Turuncu - ${t.name}`,
+                    `Kırmızı - Mavi - Turuncu - ${t.name}`
+                ]);
+                generated.push({
+                    level: 'normal',
+                    topicId: 'sec-6',
+                    q: '27 kΩ ±5% değerindeki 4 bantlı bir direncin renk sırası (1. Bant - 2. Bant - Çarpan - Tolerans) hangisidir?',
+                    options: built.options,
+                    correct: built.correct
+                });
+            }
+
+            // 3. 5 bantlı dirençten değer bulma (Normal)
+            {
+                const b1 = resDigitColors[1]; // Kahverengi (1)
+                const b2 = resDigitColors[0]; // Siyah (0)
+                const b3 = resDigitColors[0]; // Siyah (0) -> 100
+                const m = resMultOptions[1];  // Kahverengi (x10 -> 1000 ohm = 1 kOhm)
+                const t = resTolOptions[0];   // Kahverengi (+/-1%)
+                const correctAns = '1 kΩ ±1%';
+                const built = buildFourOptions(correctAns, [
+                    '100 Ω ±1%',
+                    '10 kΩ ±1%',
+                    '1 kΩ ±5%',
+                    '110 Ω ±1%'
+                ]);
+                generated.push({
+                    level: 'normal',
+                    topicId: 'sec-6',
+                    q: '5 bantlı bir direncin bantları Kahverengi - Siyah - Siyah - Kahverengi - Kahverengi ise direnç değeri ve toleransı nedir?',
+                    options: built.options,
+                    correct: built.correct
+                });
+            }
+
+            // 4. Çarpan / tolerans renk kuralı (Normal)
+            {
+                const built = buildFourOptions('Turuncu (×1 kΩ) ve Altın (±5%)', [
+                    'Kırmızı (×1 kΩ) ve Gümüş (±5%)',
+                    'Sarı (×1 kΩ) ve Kahverengi (±5%)',
+                    'Kahverengi (×1 kΩ) ve Altın (±1%)'
+                ]);
+                generated.push({
+                    level: 'normal',
+                    topicId: 'sec-6',
+                    q: 'Direnç renk kodlarında ×1 kΩ çarpan rengi ve ±5% tolerans rengi sırasıyla hangileridir?',
+                    options: built.options,
+                    correct: built.correct
+                });
+            }
+
+            return generated;
+        }
+
+        function generateVirpQuestions() {
+            const generated = [];
+
+            // 1. Basit V = I * R hesabı (Başlangıç)
+            {
+                const iVal = 2 + Math.floor(Math.random() * 4); // 2..5 A
+                const rVal = 6 + Math.floor(Math.random() * 7); // 6..12 ohm
+                const vAns = iVal * rVal;
+                const correctAns = `${vAns} V`;
+                const built = buildFourOptions(correctAns, makeDistractors(correctAns, [
+                    `${(rVal / iVal).toFixed(1)} V`,
+                    `${iVal + rVal} V`,
+                    `${iVal * iVal * rVal} V`,
+                    `${vAns * 2} V`
+                ]));
+                generated.push({
+                    level: 'baslangic',
+                    topicId: 'sec-1',
+                    q: `${rVal} Ω direnç üzerinden ${iVal} A akım geçtiğinde direnç uçlarındaki gerilim (V = I · R) kaç Volt olur?`,
+                    options: built.options,
+                    correct: built.correct
+                });
+            }
+
+            // 2. Basit I = V / R hesabı (Başlangıç)
+            {
+                const rVal = [4, 5, 6, 8, 10][Math.floor(Math.random() * 5)];
+                const iAns = 2 + Math.floor(Math.random() * 4);
+                const vVal = rVal * iAns;
+                const correctAns = `${iAns} A`;
+                const built = buildFourOptions(correctAns, makeDistractors(correctAns, [
+                    `${(rVal / vVal).toFixed(2)} A`,
+                    `${vVal * rVal} A`,
+                    `${vVal + rVal} A`,
+                    `${iAns + 2} A`
+                ]));
+                generated.push({
+                    level: 'baslangic',
+                    topicId: 'sec-1',
+                    q: `${vVal} V gerilim uygulanan ${rVal} Ω dirençten geçen akım (I = V / R) kaç Amperdir?`,
+                    options: built.options,
+                    correct: built.correct
+                });
+            }
+
+            // 3. Basit P = V * I hesabı (Başlangıç)
+            {
+                const vVal = [12, 24, 10, 20][Math.floor(Math.random() * 4)];
+                const iVal = 2 + Math.floor(Math.random() * 4);
+                const pAns = vVal * iVal;
+                const correctAns = `${pAns} W`;
+                const built = buildFourOptions(correctAns, makeDistractors(correctAns, [
+                    `${(vVal / iVal).toFixed(1)} W`,
+                    `${vVal + iVal} W`,
+                    `${pAns / 2} W`,
+                    `${vVal * iVal * iVal} W`
+                ]));
+                generated.push({
+                    level: 'baslangic',
+                    topicId: 'sec-1',
+                    q: `${vVal} V gerilim altında ${iVal} A akım çeken bir yükün harcadığı güç (P = V · I) kaç Watt'tır?`,
+                    options: built.options,
+                    correct: built.correct
+                });
+            }
+
+            // 4. P = I^2 * R hesabı (Normal)
+            {
+                const iVal = 2 + Math.floor(Math.random() * 3); // 2..4 A
+                const rVal = 5 * (1 + Math.floor(Math.random() * 4)); // 5, 10, 15, 20 ohm
+                const pAns = iVal * iVal * rVal;
+                const correctAns = `${pAns} W`;
+                const built = buildFourOptions(correctAns, makeDistractors(correctAns, [
+                    `${iVal * rVal} W`,
+                    `${Math.round(pAns / 2)} W`,
+                    `${iVal * iVal * iVal * rVal} W`,
+                    `${pAns + rVal} W`
+                ]));
+                generated.push({
+                    level: 'normal',
+                    topicId: 'sec-1',
+                    q: `${rVal} Ω dirençten ${iVal} A akım geçtiğinde harcanan güç (P = I² · R) kaç Watt olur?`,
+                    options: built.options,
+                    correct: built.correct
+                });
+            }
+
+            // 5. P = V^2 / R hesabı (Normal)
+            {
+                const vVal = 12;
+                const rVal = [4, 6, 8, 9][Math.floor(Math.random() * 4)];
+                const pVal = (vVal * vVal) / rVal;
+                const pStr = Number.isInteger(pVal) ? `${pVal} W` : `${pVal.toFixed(1)} W`;
+                const built = buildFourOptions(pStr, makeDistractors(pStr, [
+                    `${(vVal / rVal).toFixed(1)} W`,
+                    `${vVal * rVal} W`,
+                    `${(vVal * 2).toFixed(1)} W`,
+                    `${(pVal * 2).toFixed(1)} W`
+                ]));
+                generated.push({
+                    level: 'normal',
+                    topicId: 'sec-1',
+                    q: `${vVal} V sabit gerilime bağlı ${rVal} Ω direncin güç tüketimi (P = V² / R) nedir?`,
+                    options: built.options,
+                    correct: built.correct
+                });
+            }
+
+            // 6. R = V^2 / P veya I = P / V ters hesap (Normal)
+            {
+                const pVal = 60;
+                const vVal = 12;
+                const iAns = pVal / vVal; // 5 A
+                const rAns = (vVal * vVal) / pVal; // 2.4 ohm
+                const correctAns = `I = ${iAns} A, R = ${rAns} Ω`;
+                const built = buildFourOptions(correctAns, [
+                    `I = ${iAns} A, R = ${pVal / iAns} Ω`,
+                    `I = ${vVal / pVal} A, R = ${rAns} Ω`,
+                    `I = ${pVal * vVal} A, R = ${rAns * 10} Ω`
+                ]);
+                generated.push({
+                    level: 'normal',
+                    topicId: 'sec-1',
+                    q: `${vVal} V gerilimle çalışan ${pVal} W gücündeki bir cihazın çektiği akım (I = P / V) ve direnci (R = V² / P) nedir?`,
+                    options: built.options,
+                    correct: built.correct
+                });
+            }
+
+            // 7. Gerilim iki katına çıkarsa güç değişimi (Normal)
+            {
+                const built = buildFourOptions(
+                    'Direnç sabit kalırsa güç 4 katına çıkar (P = V² / R)',
+                    [
+                        'Güç yalnızca 2 katına çıkar (P = V / R)',
+                        'Güç yarıya düşer',
+                        'Güç değişmez'
+                    ]
+                );
+                generated.push({
+                    level: 'normal',
+                    topicId: 'sec-1',
+                    q: 'Sabit dirençli bir yükte uygulanan gerilim (V) 2 katına çıkarılırsa elektriksel güç (P) nasıl değişir?',
+                    options: built.options,
+                    correct: built.correct
+                });
+            }
+
+            return generated;
+        }
+
+        function buildQuizQuestions(count, difficulty) {
+            const dynamicQuestions = [
+                ...generateResistorQuestions(),
+                ...generateVirpQuestions()
+            ];
+            const combinedBank = questionBank.concat(dynamicQuestions);
+
+            // Aynı sorunun tek testte birden fazla kez gelmesini engellemek için
+            // benzersiz soru anahtarlarıyla (q) tekilleştirip karıştırıyoruz.
+            const uniqueByPrompt = [];
+            const seenPrompts = new Set();
+            for (const item of shuffleArray(combinedBank)) {
+                if (!seenPrompts.has(item.q)) {
+                    seenPrompts.add(item.q);
+                    uniqueByPrompt.push(item);
                 }
             }
-            return selected.slice(0, count);
+
+            let orderedPool = [];
+            if (difficulty === 'baslangic') {
+                const easy = shuffleArray(uniqueByPrompt.filter(item => item.level === 'baslangic'));
+                const rest = shuffleArray(uniqueByPrompt.filter(item => item.level !== 'baslangic'));
+                orderedPool = easy.concat(rest);
+            } else {
+                orderedPool = shuffleArray(uniqueByPrompt);
+            }
+
+            return orderedPool.slice(0, Math.min(count, orderedPool.length));
         }
 
         function startQuiz() {
